@@ -1,17 +1,174 @@
 ---
-
 ---
 
 <html lang="en">
 	<head>
 		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
 		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
 		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
+		<title>drvd.nl</title>
 	</head>
 	<body>
-		<h1>Astro</h1>
+		<div class="termbar">
+			<div class="dots"><span></span><span></span><span></span></div>
+			<span>daan@drvd:~</span>
+		</div>
+
+		<main>
+			<div class="block">
+				<div class="line"><span class="prompt">$</span>whoami</div>
+				<div class="out name">drvd<span class="cursor" aria-hidden="true"></span></div>
+
+				<div class="status">
+					<div class="line"><span class="prompt">$</span>status</div>
+					<div class="out">writing here, eventually. for now — this is just the door.</div>
+				</div>
+			</div>
+		</main>
+
+		<footer>
+			drvd.nl — <a href="mailto:hello@drvd.nl">hello@drvd.nl</a>
+		</footer>
 	</body>
 </html>
+
+<style>
+	:root {
+		--c-bg: #141b22;
+		--c-bg2: #19222a;
+		--c-ink: #dce6ea;
+		--c-muted: #6c8896;
+		--c-faint: #445a64;
+		--c-accent: #5fd0c0;
+	}
+	:global(*) {
+		box-sizing: border-box;
+	}
+	:global(html),
+	:global(body) {
+		margin: 0;
+		padding: 0;
+		height: 100%;
+	}
+	body {
+		background: var(--c-bg);
+		color: var(--c-ink);
+		font-family: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, Consolas, "Liberation Mono", monospace;
+		min-height: 100vh;
+		display: flex;
+		flex-direction: column;
+		background-image: repeating-linear-gradient(180deg, rgba(255, 255, 255, 0.012) 0 2px, transparent 2px 4px);
+	}
+	a {
+		color: var(--c-ink);
+		text-decoration: none;
+		border-bottom: 1px solid var(--c-faint);
+	}
+	a:hover,
+	a:focus-visible {
+		color: var(--c-accent);
+		border-color: var(--c-accent);
+	}
+	a:focus-visible {
+		outline: 2px solid var(--c-accent);
+		outline-offset: 3px;
+		border-color: transparent;
+	}
+
+	.termbar {
+		display: flex;
+		align-items: center;
+		gap: 10px;
+		padding: 14px 22px;
+		border-bottom: 1px solid var(--c-bg2);
+		font-size: 12px;
+		color: var(--c-muted);
+	}
+	.dots {
+		display: flex;
+		gap: 6px;
+	}
+	.dots span {
+		width: 8px;
+		height: 8px;
+		border-radius: 50%;
+		background: var(--c-muted);
+		opacity: 0.45;
+	}
+
+	main {
+		flex: 1;
+		display: flex;
+		align-items: center;
+		max-width: 640px;
+		margin: 0 auto;
+		padding: 40px 24px;
+		width: 100%;
+	}
+	.block {
+		width: 100%;
+	}
+	.line {
+		color: var(--c-muted);
+		font-size: 0.9rem;
+		margin-bottom: 10px;
+	}
+	.line .prompt {
+		color: var(--c-accent);
+		margin-right: 8px;
+	}
+	.out {
+		padding-left: 20px;
+		line-height: 1.6;
+	}
+	.name {
+		font-size: clamp(1.6rem, 5vw, 2.4rem);
+		font-weight: 600;
+		color: var(--c-ink);
+	}
+	.cursor {
+		display: inline-block;
+		width: 0.5em;
+		height: 0.95em;
+		background: var(--c-accent);
+		margin-left: 5px;
+		transform: translateY(0.13em);
+		animation: blink 1.1s steps(1) infinite;
+	}
+	@media (prefers-reduced-motion: reduce) {
+		.cursor {
+			animation: none;
+			opacity: 1;
+		}
+	}
+	@keyframes blink {
+		50% {
+			opacity: 0;
+		}
+	}
+
+	.status {
+		margin-top: 30px;
+	}
+	.status .out {
+		font-size: 1rem;
+		color: var(--c-muted);
+		max-width: 46ch;
+	}
+
+	footer {
+		padding: 18px 24px 26px;
+		text-align: center;
+		font-size: 11.5px;
+		color: var(--c-faint);
+	}
+	footer a {
+		color: var(--c-faint);
+		border-color: transparent;
+	}
+	footer a:hover,
+	footer a:focus-visible {
+		color: var(--c-accent);
+	}
+</style>
